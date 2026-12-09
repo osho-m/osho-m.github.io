@@ -8,7 +8,15 @@
   <meta name="theme-color" content="#0F172A">
   <meta property="og:title" content="Osho Muralidaran · GenAI / LLM Engineer">
   <meta property="og:description" content="Multi-agent RAG, LLM evaluation and self-healing LLM infrastructure. Live demos and code.">
-  <meta property="og:image" content="https://osho-m.github.io/assets/gateway.png">
+  <meta property="og:url" content="https://osho-m.vercel.app/">
+  <meta property="og:image" content="https://osho-m.vercel.app/assets/gateway.png">
+  <link rel="canonical" href="https://osho-m.vercel.app/">
+  <script>
+    // The site moved to Vercel; send visitors of the old GitHub Pages address there.
+    if (location.hostname === 'osho-m.github.io') {
+      location.replace('https://osho-m.vercel.app' + location.pathname + location.search + location.hash);
+    }
+  </script>
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
