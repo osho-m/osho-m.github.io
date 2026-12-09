@@ -22,14 +22,14 @@ function rateLimited(ip) {
 
 // Short answers used when the models are unavailable (for example, the Space's GPU quota ran out).
 const FALLBACKS = [
-  [/contact|email|reach|hire|hiring|interview/i,
+  [/contact|email|reach|hire|hiring|interview|availab|join|notice period|relocat|location|remote/i,
     'You can reach Osho at oshomuralidaran@gmail.com or on LinkedIn (linkedin.com/in/osho-m). He can join immediately, in Chennai, Bengaluru, Hyderabad, Pune or remote.'],
   [/project|built|demo|gateway|eval-miner|finsight/i,
     'Three live projects: the Self-Healing LLM Gateway (budgets, circuit breakers and failover across three models; 2.5 to 4.7 ms p99 overhead), eval-miner (production LLM logs to versioned eval datasets) and FinSight AI (cited SEC-filing analysis with an honest backtest). Demos and code are linked in the Projects section.'],
-  [/tech|stack|skill|language|tool|framework/i,
+  [/experience|\bjob\b|tech mahindra|company|role|years?\b|career/i,
+    'About 3 years: ML Engineer, then AI Engineer at Tech Mahindra (2023 to 2026), where his multi-agent RAG system over 50K+ documents cut support escalations 38%. Since leaving in Sep 2026 he builds his own open-source LLM systems.'],
+  [/technolog|\bstack\b|skills?\b|languages?\b|tools?\b|frameworks?\b|work with/i,
     'Python, LangGraph, LangChain, RAG, MCP, LLM evaluation, FastAPI, Redis, PostgreSQL, Docker, GitHub Actions, Prometheus, OpenTelemetry, AWS and Azure.'],
-  [/experience|work|job|tech mahindra|company|year/i,
-    'About 3 years: AI Engineer and ML Engineer at Tech Mahindra (2023 to 2026), where his multi-agent RAG system over 50K+ documents cut support escalations 38%. Since Sep 2026 he builds open-source LLM systems.'],
 ];
 const DEFAULT_FALLBACK = 'The models are busy right now, so I can only give short answers. The sections on this page cover projects, experience and skills, or email oshomuralidaran@gmail.com.';
 
