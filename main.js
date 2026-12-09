@@ -79,3 +79,73 @@ document.querySelectorAll('[data-space]').forEach(async (badge) => {
     cal.closest('.gh').hidden = true;
   }
 })();
+
+// Portfolio assistant: questions go to /api/chat (a Vercel function that calls the LLM gateway).
+(() => {
+  const open = document.getElementById('chat-open');
+  const panel = document.getElementById('chat-panel');
+  const close = document.getElementById('chat-close');
+  const log = document.getElementById('chat-log');
+  const form = document.getElementById('chat-form');
+  const input = document.getElementById('chat-input');
+  const send = form.querySelector('button[type="submit"]');
+  const quick = document.getElementById('chat-quick');
+  const history = [];
+  let busy = false;
+
+  const show = (on) => {
+    panel.hidden = !on;
+    open.setAttribute('aria-expanded', String(on));
+    if (on) input.focus(); else open.focus();
+  };
+  open.addEventListener('click', () => show(true));
+  close.addEventListener('click', () => show(false));
+  panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') show(false); });
+
+  const add = (role, text, meta) => {
+    const div = document.createElement('div');
+    div.className = `msg ${role}`;
+    const p = document.createElement('p');
+    p.textContent = text;
+    div.appendChild(p);
+    if (meta) { const m = document.createElement('span'); m.className = 'meta'; m.textContent = meta; div.appendChild(m); }
+    log.appendChild(div);
+    log.scrollTop = log.scrollHeight;
+    return div;
+  };
+
+  async function ask(question) {
+    question = question.trim().slice(0, 500);
+    if (!question || busy) return;
+    busy = true; send.disabled = true;
+    if (quick) quick.remove();
+    add('user', question);
+    history.push({ role: 'user', content: question });
+    const typing = add('bot typing', 'Thinking');
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: history.slice(-6) }),
+      });
+      const data = await res.json().catch(() => ({}));
+      typing.remove();
+      if (!res.ok) { add('bot', data.error || 'Something went wrong. Please try again.'); history.pop(); return; }
+      const model = data.model ? data.model.split('/').pop() : null;
+      const meta = data.live
+        ? `${model || 'open model'} via gateway · ${(data.latency_ms / 1000).toFixed(1)} s${data.fallback_used ? ' · after failover' : ''}`
+        : 'Saved answer · models are busy right now';
+      add('bot', data.answer, meta);
+      history.push({ role: 'assistant', content: data.answer });
+    } catch {
+      typing.remove();
+      add('bot', 'I could not reach the assistant. Email oshomuralidaran@gmail.com instead.');
+      history.pop();
+    } finally {
+      busy = false; send.disabled = false; input.focus();
+    }
+  }
+
+  form.addEventListener('submit', (e) => { e.preventDefault(); const q = input.value; input.value = ''; ask(q); });
+  if (quick) quick.addEventListener('click', (e) => { if (e.target.tagName === 'BUTTON') ask(e.target.textContent); });
+})();

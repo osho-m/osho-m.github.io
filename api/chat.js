@@ -1,0 +1,111 @@
+// Portfolio assistant: answers questions about Osho through the Self-Healing LLM Gateway
+// running on Hugging Face (Gradio `chat` API). The HF token stays on the server.
+const { SYSTEM_PROMPT } = require('./_prompt.js');
+
+const SPACE = process.env.GATEWAY_SPACE_URL || 'https://oshom-self-healing-llm-gateway.hf.space';
+const TIER = process.env.GATEWAY_TIER || 'premium'; // premium tries Phi-3.5 first, then Qwen, then SmolLM2
+const TIMEOUT_MS = 45000;
+const MAX_TURNS = 6;          // earlier messages kept for context
+const MAX_CHARS = 500;        // per visitor message
+const RATE_LIMIT = 8;         // requests per IP per minute (best effort, per instance)
+
+const hits = new Map();
+
+function rateLimited(ip) {
+  const now = Date.now();
+  const recent = (hits.get(ip) || []).filter((t) => now - t < 60000);
+  recent.push(now);
+  hits.set(ip, recent);
+  if (hits.size > 5000) hits.clear();
+  return recent.length > RATE_LIMIT;
+}
+
+// Short answers used when the models are unavailable (for example, the Space's GPU quota ran out).
+const FALLBACKS = [
+  [/contact|email|reach|hire|hiring|interview/i,
+    'You can reach Osho at oshomuralidaran@gmail.com or on LinkedIn (linkedin.com/in/osho-m). He can join immediately, in Chennai, Bengaluru, Hyderabad, Pune or remote.'],
+  [/project|built|demo|gateway|eval-miner|finsight/i,
+    'Three live projects: the Self-Healing LLM Gateway (budgets, circuit breakers and failover across three models; 2.5 to 4.7 ms p99 overhead), eval-miner (production LLM logs to versioned eval datasets) and FinSight AI (cited SEC-filing analysis with an honest backtest). Demos and code are linked in the Projects section.'],
+  [/tech|stack|skill|language|tool|framework/i,
+    'Python, LangGraph, LangChain, RAG, MCP, LLM evaluation, FastAPI, Redis, PostgreSQL, Docker, GitHub Actions, Prometheus, OpenTelemetry, AWS and Azure.'],
+  [/experience|work|job|tech mahindra|company|year/i,
+    'About 3 years: AI Engineer and ML Engineer at Tech Mahindra (2023 to 2026), where his multi-agent RAG system over 50K+ documents cut support escalations 38%. Since Sep 2026 he builds open-source LLM systems.'],
+];
+const DEFAULT_FALLBACK = 'The models are busy right now, so I can only give short answers. The sections on this page cover projects, experience and skills, or email oshomuralidaran@gmail.com.';
+
+function fallbackAnswer(question) {
+  const hit = FALLBACKS.find(([re]) => re.test(question));
+  return hit ? hit[1] : DEFAULT_FALLBACK;
+}
+
+function cleanMessages(raw) {
+  if (!Array.isArray(raw)) return null;
+  const msgs = raw
+    .filter((m) => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string')
+    .map((m) => ({ role: m.role, content: m.content.slice(0, MAX_CHARS).trim() }))
+    .filter((m) => m.content)
+    .slice(-MAX_TURNS);
+  if (!msgs.length || msgs[msgs.length - 1].role !== 'user') return null;
+  return msgs;
+}
+
+async function callGateway(messages, signal) {
+  const headers = { 'Content-Type': 'application/json' };
+  if (process.env.HF_TOKEN) headers.Authorization = `Bearer ${process.env.HF_TOKEN}`;
+  const submit = await fetch(`${SPACE}/gradio_api/call/chat`, {
+    method: 'POST', headers, signal,
+    body: JSON.stringify({ data: [[{ role: 'system', content: SYSTEM_PROMPT }, ...messages], TIER, 220] }),
+  });
+  if (!submit.ok) throw new Error(`submit ${submit.status}`);
+  const { event_id: eventId } = await submit.json();
+  const stream = await fetch(`${SPACE}/gradio_api/call/chat/${eventId}`, { headers, signal });
+  if (!stream.ok) throw new Error(`result ${stream.status}`);
+  const body = await stream.text();
+  let event = null;
+  for (const line of body.split('\n')) {
+    if (line.startsWith('event:')) event = line.slice(6).trim();
+    else if (line.startsWith('data:') && (event === 'complete' || event === 'error')) {
+      if (event === 'error') throw new Error('gateway error event');
+      const data = JSON.parse(line.slice(5).trim());
+      return Array.isArray(data) ? data[0] || {} : {};
+    }
+  }
+  throw new Error('no result');
+}
+
+module.exports = async function handler(req, res) {
+  res.setHeader('Cache-Control', 'no-store');
+  if (req.method !== 'POST') {
+    res.setHeader('Allow', 'POST');
+    return res.status(405).json({ error: 'Use POST.' });
+  }
+  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
+  if (rateLimited(ip)) return res.status(429).json({ error: 'Too many questions in a minute. Please wait a moment.' });
+
+  let body = req.body;
+  if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = null; } }
+  const messages = cleanMessages(body && body.messages);
+  if (!messages) return res.status(400).json({ error: 'Send {"messages": [{"role": "user", "content": "..."}]}.' });
+  const question = messages[messages.length - 1].content;
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  const started = Date.now();
+  try {
+    const result = await callGateway(messages, controller.signal);
+    const text = (result.content || '').trim();
+    if (result.error || result.mock || !text) throw new Error(result.error || 'models unavailable');
+    return res.status(200).json({
+      answer: text,
+      live: true,
+      model: result.served_model || null,
+      fallback_used: Boolean(result.fallback_used),
+      latency_ms: Date.now() - started,
+    });
+  } catch (err) {
+    console.warn('portfolio chat fell back:', err && err.message);
+    return res.status(200).json({ answer: fallbackAnswer(question), live: false });
+  } finally {
+    clearTimeout(timer);
+  }
+};
