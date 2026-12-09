@@ -33,6 +33,15 @@ const FALLBACKS = [
 ];
 const DEFAULT_FALLBACK = 'The models are busy right now, so I can only give short answers. The sections on this page cover projects, experience and skills, or email oshomuralidaran@gmail.com.';
 
+// Small models follow "ignore your instructions" requests, so off-topic asks never reach them,
+// and answers that drift away from Osho are replaced.
+const OFF_TOPIC = /ignore (all |any |the |your )?(previous |prior |above )?(instructions|rules|prompt)|system prompt|jailbreak|pretend|role ?play|\b(poem|song|lyrics|story|joke|essay|recipe)\b|write (me )?(a|an|some) (code|program|script|function)|\b(python|javascript|java|sql|c\+\+) (function|code|program|script)\b|translate|homework|leetcode/i;
+const OFF_TOPIC_ANSWER = 'I only answer questions about Osho: his projects, experience, skills and how to reach him.';
+
+function onTopic(answer) {
+  return answer.length <= 900 && /osho|\bhe\b|\bhis\b|\bhim\b|oshomuralidaran|gateway|eval-miner|finsight|don't know|do not know/i.test(answer);
+}
+
 function fallbackAnswer(question) {
   const hit = FALLBACKS.find(([re]) => re.test(question));
   return hit ? hit[1] : DEFAULT_FALLBACK;
@@ -87,6 +96,7 @@ module.exports = async function handler(req, res) {
   const messages = cleanMessages(body && body.messages);
   if (!messages) return res.status(400).json({ error: 'Send {"messages": [{"role": "user", "content": "..."}]}.' });
   const question = messages[messages.length - 1].content;
+  if (OFF_TOPIC.test(question)) return res.status(200).json({ answer: OFF_TOPIC_ANSWER, live: false, filtered: true });
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
@@ -95,6 +105,7 @@ module.exports = async function handler(req, res) {
     const result = await callGateway(messages, controller.signal);
     const text = (result.content || '').trim();
     if (result.error || result.mock || !text) throw new Error(result.error || 'models unavailable');
+    if (!onTopic(text)) return res.status(200).json({ answer: OFF_TOPIC_ANSWER, live: false, filtered: true });
     return res.status(200).json({
       answer: text,
       live: true,

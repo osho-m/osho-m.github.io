@@ -132,7 +132,7 @@ document.querySelectorAll('[data-space]').forEach(async (badge) => {
       typing.remove();
       if (!res.ok) { add('bot', data.error || 'Something went wrong. Please try again.'); history.pop(); return; }
       const model = data.model ? data.model.split('/').pop() : null;
-      const meta = data.live
+      const meta = data.filtered ? null : data.live
         ? `${model || 'open model'} via gateway · ${(data.latency_ms / 1000).toFixed(1)} s${data.fallback_used ? ' · after failover' : ''}`
         : 'Saved answer · models are busy right now';
       add('bot', data.answer, meta);
