@@ -1,9 +1,31 @@
-// Theme toggle (initial theme is set inline in <head> to avoid a flash).
-document.getElementById('theme-toggle').addEventListener('click', () => {
-  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+// Theme toggle (initial theme is set inline in <head> to avoid a flash; dark by default).
+const toggle = document.getElementById('theme-toggle');
+const meta = document.querySelector('meta[name="theme-color"]');
+const syncTheme = () => {
+  const dark = document.documentElement.dataset.theme !== 'light';
+  toggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+  meta.content = dark ? '#0F172A' : '#F8FAFC';
+};
+syncTheme();
+toggle.addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
   document.documentElement.dataset.theme = next;
   localStorage.setItem('theme', next);
+  syncTheme();
 });
+
+// Subtle scroll reveal. Content is visible without JS; reduced motion shows it at once.
+const reveals = document.querySelectorAll('.reveal');
+if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  reveals.forEach((el) => el.classList.add('in'));
+} else {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  reveals.forEach((el) => io.observe(el));
+}
 
 // Live status of each Hugging Face Space demo.
 const STAGES = {
