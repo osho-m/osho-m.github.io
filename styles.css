@@ -133,6 +133,7 @@ img { display: block; max-width: 100%; }
 .btn-accent { border-color: color-mix(in srgb, var(--accent) 60%, transparent); color: var(--accent-ink); }
 .btn-accent:hover { background: var(--green-bg); }
 .nav-cv { min-height: 40px; }
+.nav-blog { display: none; min-height: 40px; }
 
 .chip {
   display: inline-flex; align-items: center; gap: 6px; vertical-align: baseline;
@@ -354,6 +355,7 @@ h3 { margin: 0; font-size: 21px; line-height: 1.3; font-weight: 600; }
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
   .nav-links { display: none; }
+  .nav-blog { display: inline-flex; }
   .nav-inner { justify-content: space-between; }
   .brand { margin-right: auto; }
   .project, .project:nth-child(even) { grid-template-columns: 1fr; }
