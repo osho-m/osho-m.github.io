@@ -56,6 +56,7 @@ document.querySelectorAll('[data-space]').forEach(async (badge) => {
 (async () => {
   const cal = document.getElementById('gh-cal');
   const total = document.getElementById('gh-total');
+  if (!cal || !total) return; // not on this page (e.g. blog)
   try {
     const res = await fetch('https://github-contributions-api.jogruber.de/v4/osho-m?y=last');
     if (!res.ok) throw new Error(res.status);
@@ -87,6 +88,7 @@ document.querySelectorAll('[data-space]').forEach(async (badge) => {
   const close = document.getElementById('chat-close');
   const log = document.getElementById('chat-log');
   const form = document.getElementById('chat-form');
+  if (!open || !form) return; // assistant only lives on the home page
   const input = document.getElementById('chat-input');
   const send = form.querySelector('button[type="submit"]');
   const quick = document.getElementById('chat-quick');
