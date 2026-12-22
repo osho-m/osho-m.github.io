@@ -505,12 +505,10 @@ h3 { margin: 0; font-size: 21px; line-height: 1.3; font-weight: 600; }
 .prose mark.m6 { background: color-mix(in srgb, #F472B6 24%, transparent); }
 .legend { font-size: 15.5px; }
 
-.replies { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 8px 0 18px; }
-.replies figure { margin: 0; padding: 18px 20px; border-left: 3px solid var(--accent); display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
-.replies blockquote { margin: 0; font-size: 16px; line-height: 1.6; }
-.replies blockquote::before { content: "“"; }
-.replies blockquote::after { content: "”"; }
-.replies figcaption { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+.shots { display: grid; grid-template-columns: 1fr; gap: 28px; margin: 8px 0 18px; }
+.shots figure { margin: 0; }
+.shots img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
+.shots figcaption { font-size: 13.5px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
 .tpl { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; overflow-x: auto; margin: 8px 0 16px; }
 .tpl code { background: none; padding: 0; font-size: 14px; line-height: 1.65; }
 .post-cta { padding: 28px; margin-top: 48px; }
@@ -521,7 +519,6 @@ h3 { margin: 0; font-size: 21px; line-height: 1.3; font-weight: 600; }
   .post { padding-top: 32px; }
   .post-lead { font-size: 17px; }
   .prose { font-size: 16px; }
-  .replies { grid-template-columns: 1fr; }
   .post-stats { grid-template-columns: repeat(2, 1fr); }
   .post-stats li:nth-child(3) { border-left: 0; }
   .post-stats li:nth-child(n+3) { border-top: 1px solid var(--line); }
@@ -530,27 +527,13 @@ h3 { margin: 0; font-size: 21px; line-height: 1.3; font-weight: 600; }
 .blog-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .blog-card { display: flex; flex-direction: column; overflow: hidden; text-decoration: none; transition: border-color .2s, transform .2s var(--ease); }
 .blog-card:hover { border-color: var(--line-strong); transform: translateY(-3px); }
-.blog-cover {
-  display: flex; flex-direction: column; justify-content: center; gap: 14px;
-  aspect-ratio: 16 / 9; overflow: hidden; padding: 24px 28px;
-  background: linear-gradient(160deg, var(--green-bg), transparent 60%), var(--bg-2);
-  border-bottom: 1px solid var(--line);
-}
-.cover-mail { display: grid; gap: 14px; padding: 16px 18px; background: var(--card); border: 1px solid var(--line-strong); border-radius: 12px; width: 88%; }
-.cover-subj { font-weight: 600; font-size: 14.5px; line-height: 1.45; }
-.cover-subj b { display: block; font-family: var(--mono); font-size: 11px; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; }
-.cover-text { display: grid; gap: 7px; }
-.cover-text i { height: 6px; border-radius: 3px; background: var(--line); }
-.cover-text i:last-child { width: 58%; }
-.cover-reply { align-self: flex-end; padding: 10px 16px; border-radius: 14px 14px 4px 14px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 14.5px; line-height: 1.4; }
+.blog-cover { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #fff; border-bottom: 1px solid var(--line); }
+.blog-cover img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .5s var(--ease); }
+.blog-card:hover .blog-cover img { transform: scale(1.03); }
 .blog-body { display: grid; gap: 10px; padding: 24px; align-content: start; }
 .blog-title { font-family: var(--mono); font-weight: 700; font-size: 21px; line-height: 1.3; letter-spacing: -.02em; }
 .blog-desc { color: var(--muted); font-size: 15.5px; line-height: 1.6; }
 .blog-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 .blog-tags span { background: var(--chip); border-radius: 999px; padding: 3px 12px; font-size: 13px; color: var(--muted); font-family: var(--mono); }
 .blog-all { margin-top: 20px; }
-@media (max-width: 640px) {
-  .blog-cards { grid-template-columns: 1fr; }
-  .blog-body { padding: 20px; }
-  .blog-cover { aspect-ratio: auto; padding: 20px; }
-}
+@media (max-width: 640px) { .blog-cards { grid-template-columns: 1fr; } .blog-body { padding: 20px; } }
