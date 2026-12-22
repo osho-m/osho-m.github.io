@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://osho-m.vercel.app/sitemap.xml

@@ -14,6 +14,24 @@ toggle.addEventListener('click', () => {
   syncTheme();
 });
 
+// Small screens: the section links drop down under the header.
+(() => {
+  const btn = document.getElementById('menu-toggle');
+  const links = document.getElementById('nav-links');
+  if (!btn || !links) return;
+  const set = (on) => {
+    links.classList.toggle('open', on);
+    btn.setAttribute('aria-expanded', String(on));
+    btn.setAttribute('aria-label', on ? 'Close menu' : 'Open menu');
+  };
+  btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+  links.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.nav')) set(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && links.classList.contains('open')) { set(false); btn.focus(); }
+  });
+})();
+
 // Subtle scroll reveal. Content is visible without JS; reduced motion shows it at once.
 const reveals = document.querySelectorAll('.reveal');
 if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -103,6 +121,15 @@ document.querySelectorAll('[data-space]').forEach(async (badge) => {
   open.addEventListener('click', () => show(true));
   close.addEventListener('click', () => show(false));
   panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') show(false); });
+
+  // On phones the button would cover the hero actions, so it waits until they are scrolled away.
+  // (index.html starts it with .at-hero so it does not flash on load; wide screens ignore the class.)
+  const heroCta = document.querySelector('.hero .cta');
+  if (heroCta && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => open.classList.toggle('at-hero', e.isIntersecting)).observe(heroCta);
+  } else {
+    open.classList.remove('at-hero');
+  }
 
   const add = (role, text, meta) => {
     const div = document.createElement('div');
