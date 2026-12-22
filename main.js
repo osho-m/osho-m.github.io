@@ -94,7 +94,7 @@ document.querySelectorAll('[data-space]').forEach(async (badge) => {
     const n = data.total?.lastYear ?? days.reduce((s, d) => s + d.count, 0);
     total.textContent = `${n.toLocaleString()} contributions in the last year`;
   } catch {
-    total.innerHTML = 'Contribution calendar unavailable. See <a href="https://github.com/osho-m">github.com/osho-m</a>.';
+    total.innerHTML = 'The contribution calendar didn\'t load. See <a href="https://github.com/osho-m">github.com/osho-m</a>.';
     cal.closest('.gh').hidden = true;
   }
 })();
@@ -168,7 +168,7 @@ document.querySelectorAll('[data-space]').forEach(async (badge) => {
       history.push({ role: 'assistant', content: data.answer });
     } catch {
       typing.remove();
-      add('bot', 'I could not reach the assistant. Email oshomuralidaran@gmail.com instead.');
+      add('bot', 'I couldn\'t reach the assistant. Please email oshomuralidaran@gmail.com instead.');
       history.pop();
     } finally {
       busy = false; send.disabled = false; input.focus();

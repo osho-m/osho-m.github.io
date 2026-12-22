@@ -94,16 +94,15 @@
         <div class="hero-copy">
           <span class="status-pill"><span class="dot"></span>Open to work · Immediate joiner</span>
           <p class="hero-name">Osho Muralidaran <span class="slash">/</span> GenAI &amp; LLM Engineer</p>
-          <h1>I build LLM systems that measure themselves and <span class="accent">fail over cleanly.</span></h1>
+          <h1>I build LLM systems that check their own work and <span class="accent">keep running when a model fails.</span></h1>
           <p class="lead">
-            Production LLM work with
+            I've built multi-agent RAG for production, the evals that test it, and a gateway that sits between apps and their models. I mostly use
             <span class="chip"><img src="https://cdn.simpleicons.org/python" alt="" width="14" height="14">Python</span>
             <span class="chip"><img src="https://cdn.simpleicons.org/langchain" alt="" width="14" height="14">LangGraph</span>
             <span class="chip"><img src="https://cdn.simpleicons.org/fastapi" alt="" width="14" height="14">FastAPI</span>
             <span class="chip"><img src="https://cdn.simpleicons.org/anthropic/191919" class="inv" alt="" width="14" height="14">Claude</span>
             <span class="chip"><img src="https://cdn.simpleicons.org/redis" alt="" width="14" height="14">Redis</span>
-            <span class="chip"><img src="https://cdn.simpleicons.org/huggingface" alt="" width="14" height="14">Hugging Face</span>:
-            multi-agent RAG, the evaluation that keeps it honest, and the gateway that keeps it running when a model fails.
+            <span class="chip"><img src="https://cdn.simpleicons.org/huggingface" alt="" width="14" height="14">Hugging Face</span>
           </p>
           <div class="cta">
             <a class="btn btn-primary" href="mailto:oshomuralidaran@gmail.com">
@@ -126,10 +125,10 @@
 
       <div class="wrap">
         <ul class="metrics" aria-label="Key results">
-          <li><b>38%</b><span>fewer support escalations from my RAG platform</span></li>
-          <li><b>50K+</b><span>documents behind the multi-agent RAG system</span></li>
-          <li><b>2.5–4.7 ms</b><span>p99 overhead of the self-healing gateway</span></li>
-          <li><b>630 RPS</b><span>gateway load test with zero errors</span></li>
+          <li><b>38%</b><span>fewer support escalations with my RAG platform</span></li>
+          <li><b>50K+</b><span>documents the multi-agent RAG system searches</span></li>
+          <li><b>2.5–4.7 ms</b><span>added to a request by my LLM gateway, at p99</span></li>
+          <li><b>630 RPS</b><span>in a load test of the gateway, with zero errors</span></li>
         </ul>
       </div>
     </section>
@@ -140,7 +139,7 @@
         <header class="sec-head reveal">
           <p class="eyebrow"><span class="num">01</span> Featured work</p>
           <h2>Projects</h2>
-          <p class="sec-lead">Three live LLM systems, each with CI on every change and documented limits.</p>
+          <p class="sec-lead">Three LLM projects you can try live. CI runs on every change, and the docs cover each one's limits.</p>
         </header>
 
         <div class="projects">
@@ -151,8 +150,8 @@
                 <h3>Self-Healing LLM Gateway</h3>
                 <span class="badge" data-space="oshom/self-healing-llm-gateway"><span class="dot"></span><span class="txt">Checking demo…</span></span>
               </div>
-              <p>Multi-tenant LLM gateway. Per-team rate limits and dollar budgets with atomic Redis Lua accounting, retries, circuit breakers shared across replicas, and failover across SmolLM2, Qwen2.5 and Phi-3.5.</p>
-              <ul class="stats"><li><b>2.5–4.7 ms</b> p99 overhead</li><li><b>630 RPS</b> zero errors</li><li><b>120</b> tests</li></ul>
+              <p>A multi-tenant gateway for teams that share LLMs. Each team gets its own rate limit and dollar budget, tracked in Redis with atomic Lua scripts. When a model fails, the gateway retries, then fails over to the next one (Phi-3.5, Qwen2.5 or SmolLM2). Circuit breakers are shared across replicas.</p>
+              <ul class="stats"><li><b>2.5–4.7 ms</b> p99 overhead</li><li><b>630 RPS</b> with zero errors</li><li><b>120</b> tests</li></ul>
               <div class="tech" aria-label="Technologies"><img src="https://cdn.simpleicons.org/python" alt="Python" title="Python" width="22" height="22"><img src="https://cdn.simpleicons.org/fastapi" alt="FastAPI" title="FastAPI" width="22" height="22"><img src="https://cdn.simpleicons.org/redis" alt="Redis" title="Redis" width="22" height="22"><img src="https://cdn.simpleicons.org/prometheus" alt="Prometheus" title="Prometheus" width="22" height="22"><img src="https://cdn.simpleicons.org/opentelemetry/F5A800" alt="OpenTelemetry" title="OpenTelemetry" width="22" height="22"><img src="https://cdn.simpleicons.org/docker" alt="Docker" title="Docker" width="22" height="22"><img src="https://cdn.simpleicons.org/huggingface" alt="Hugging Face" title="Hugging Face" width="22" height="22"></div>
               <div class="project-links">
                 <a class="btn btn-sm btn-accent" href="https://huggingface.co/spaces/oshom/self-healing-llm-gateway" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
@@ -168,8 +167,8 @@
                 <h3>eval-miner</h3>
                 <span class="badge" data-space="oshom/eval-miner"><span class="dot"></span><span class="txt">Checking demo…</span></span>
               </div>
-              <p>Turns production LLM logs into a labeled, versioned evaluation dataset. Confidence-routed LLM-as-a-judge labels, a human review queue for the uncertain ones, and a regression gate for model and prompt changes.</p>
-              <ul class="stats"><li><b>336</b> cases from 14 nights</li><li><b>84</b> tests</li><li>CI on <b>3.11–3.13</b></li></ul>
+              <p>Turns production LLM logs into a labelled, versioned evaluation dataset. Confident LLM-as-a-judge labels go straight in, and a person reviews the uncertain ones. A regression gate then flags model or prompt changes that lower the pass rate.</p>
+              <ul class="stats"><li><b>336</b> cases from 14 simulated nights</li><li><b>84</b> tests</li><li>CI on Python <b>3.11–3.13</b></li></ul>
               <div class="tech" aria-label="Technologies"><img src="https://cdn.simpleicons.org/python" alt="Python" title="Python" width="22" height="22"><img src="https://cdn.simpleicons.org/streamlit" alt="Streamlit" title="Streamlit" width="22" height="22"><img src="https://cdn.simpleicons.org/sqlite/0F9BD7" alt="SQLite" title="SQLite" width="22" height="22"><img src="https://cdn.simpleicons.org/docker" alt="Docker" title="Docker" width="22" height="22"><img src="https://cdn.simpleicons.org/githubactions" alt="GitHub Actions" title="GitHub Actions" width="22" height="22"></div>
               <div class="project-links">
                 <a class="btn btn-sm btn-accent" href="https://huggingface.co/spaces/oshom/eval-miner" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
@@ -185,8 +184,8 @@
                 <h3>FinSight AI</h3>
                 <span class="badge" data-space="oshom/finsight-ai"><span class="dot"></span><span class="txt">Checking demo…</span></span>
               </div>
-              <p>Point-in-time BUY / HOLD / SELL calls from SEC filings, prices, news and cited 10-K passages. A 14-year walk-forward backtest found no edge, and the README says so; isotonic calibration fixed the overconfident scores.</p>
-              <ul class="stats"><li><b>1,770</b> backtest calls</li><li>Brier <b>0.280 → 0.259</b></li><li>Postgres + compose CI</li></ul>
+              <p>Makes BUY / HOLD / SELL calls from SEC filings, prices and news, and cites the 10-K passages it used. It works point-in-time, so a call for a past date only sees what was public that day. A 14-year walk-forward backtest found no edge, and the README says so. The confidence scores were too high, so I fixed them with isotonic calibration.</p>
+              <ul class="stats"><li><b>1,770</b> backtest calls</li><li>Brier <b>0.280 → 0.259</b></li><li>CI with Postgres + Docker Compose</li></ul>
               <div class="tech" aria-label="Technologies"><img src="https://cdn.simpleicons.org/python" alt="Python" title="Python" width="22" height="22"><img src="https://cdn.simpleicons.org/fastapi" alt="FastAPI" title="FastAPI" width="22" height="22"><img src="https://cdn.simpleicons.org/streamlit" alt="Streamlit" title="Streamlit" width="22" height="22"><img src="https://cdn.simpleicons.org/postgresql" alt="PostgreSQL" title="PostgreSQL" width="22" height="22"><img src="https://cdn.simpleicons.org/docker" alt="Docker" title="Docker" width="22" height="22"><img src="https://cdn.simpleicons.org/prometheus" alt="Prometheus" title="Prometheus" width="22" height="22"></div>
               <div class="project-links">
                 <a class="btn btn-sm btn-accent" href="https://huggingface.co/spaces/oshom/finsight-ai" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
@@ -205,12 +204,12 @@
           </a>
           <a class="card mini reveal" href="https://github.com/osho-m/ai-knowledge-inbox" target="_blank" rel="noopener">
             <span class="mini-title">AI Knowledge Inbox <span class="arrow" aria-hidden="true">↗</span></span>
-            <span class="mini-desc">Small RAG app: save notes or pages, ask questions, see the retrieved sources.</span>
+            <span class="mini-desc">A small RAG app. Save notes or web pages, then ask a question and check the passages the answer came from.</span>
             <span class="mini-tags">TypeScript · Node</span>
           </a>
           <a class="card mini reveal" href="https://github.com/osho-m/pitwall-analytics" target="_blank" rel="noopener">
             <span class="mini-title">Pitwall Analytics <span class="arrow" aria-hidden="true">↗</span></span>
-            <span class="mini-desc">F1 race-winner prediction, championship forecast, driver clustering and a RAG assistant.</span>
+            <span class="mini-desc">Predicts F1 race winners and the championship, groups drivers by performance, and answers questions with a RAG assistant.</span>
             <span class="mini-tags">scikit-learn · pandas</span>
           </a>
         </div>
@@ -237,10 +236,10 @@
                 <span class="chev" aria-hidden="true"></span>
               </summary>
               <ul>
-                <li>Shipped three live LLM systems, each with CI on every change and documented limits.</li>
-                <li>Self-healing LLM gateway: Redis Lua budgets, shared circuit breakers, failover across three open-source models; 2.5–4.7 ms p99 overhead, 630 RPS with zero errors.</li>
-                <li>eval-miner: production logs to a versioned eval dataset with a human review queue and a regression gate.</li>
-                <li>FinSight AI: point-in-time multi-agent analysis over SEC filings with a 14-year backtest and isotonic calibration.</li>
+                <li>Built and shipped the three live projects above. Each one has CI on every change and documented limits.</li>
+                <li>The self-healing LLM gateway keeps team budgets in Redis with Lua scripts, shares circuit breakers across replicas and handles failover across three open-source models. It adds 2.5–4.7 ms at p99. A separate load test reached 630 RPS with zero errors.</li>
+                <li>eval-miner turns production logs into a versioned eval dataset, with a human review queue and a regression gate.</li>
+                <li>FinSight AI runs point-in-time, multi-agent analysis over SEC filings. I backtested it over 14 years and corrected its confidence scores with isotonic calibration.</li>
               </ul>
             </details>
           </li>
@@ -256,11 +255,11 @@
                 <span class="chev" aria-hidden="true"></span>
               </summary>
               <ul>
-                <li>Owned delivery of a multi-agent RAG system (LangGraph, Claude API) over 50K+ documents: escalations down 38%, resolution time from 14 to 4 minutes.</li>
-                <li>LLM-as-a-Judge evaluation pipeline with 120 golden tests: answer relevance from 0.71 to 0.89, hallucinations caught before release.</li>
-                <li>Workflow automation agent with Pydantic structured outputs, tool calling, retries and fallbacks; removed 4 manual processes.</li>
-                <li>Python MCP servers for Jira, Confluence and Figma.</li>
-                <li>AI services on AWS held under 2.1 s p99 with Docker, GitHub Actions, LangSmith tracing and token cost tracking.</li>
+                <li>Owned delivery of a multi-agent RAG system (LangGraph, Claude API) over 50K+ documents. It cut escalations 38% and brought resolution time down from 14 minutes to 4.</li>
+                <li>Built an LLM-as-a-Judge evaluation pipeline with 120 golden tests, which raised answer relevance from 0.71 to 0.89 and caught hallucinations before release.</li>
+                <li>Built a workflow automation agent that replaced 4 manual processes, using Pydantic structured outputs and tool calling with retries and fallbacks.</li>
+                <li>Wrote Python MCP servers that give agents access to Jira, Confluence and Figma.</li>
+                <li>Kept AI services on AWS under 2.1 s at p99, with Docker, GitHub Actions, LangSmith tracing and token cost tracking.</li>
               </ul>
             </details>
           </li>
@@ -276,8 +275,8 @@
                 <span class="chev" aria-hidden="true"></span>
               </summary>
               <ul>
-                <li>LoRA fine-tuned a 7B intent classifier on 18K labelled transcripts: F1 from 0.74 to 0.88, replacing a rules-based router.</li>
-                <li>FastAPI inference service for 500+ daily users across 5 releases with zero unplanned downtime.</li>
+                <li>Fine-tuned a 7B intent classifier with LoRA on 18K labelled transcripts. It replaced a rules-based router and raised F1 from 0.74 to 0.88.</li>
+                <li>Built a FastAPI inference service for 500+ daily users and shipped 5 releases with zero unplanned downtime.</li>
               </ul>
             </details>
           </li>
@@ -292,7 +291,7 @@
                 </span>
                 <span class="chev" aria-hidden="true"></span>
               </summary>
-              <ul><li>Python, NumPy and pandas data analysis.</li></ul>
+              <ul><li>Analysed data with Python, NumPy and pandas.</li></ul>
             </details>
           </li>
         </ol>
@@ -305,52 +304,52 @@
         <header class="sec-head reveal">
           <p class="eyebrow"><span class="num">03</span> Open source</p>
           <h2>Contributions</h2>
-          <p class="sec-lead">Pull requests to other people's projects, with the maintainers' review and CI.</p>
+          <p class="sec-lead">Pull requests I've sent to other people's projects, with the maintainers' review and CI.</p>
         </header>
         <div class="grid">
           <a class="card mini reveal" href="https://github.com/loophalt/loophalt/pull/520" target="_blank" rel="noopener">
             <span class="mini-title">loophalt <span class="arrow" aria-hidden="true">↗</span></span>
-            <span class="mini-desc">Bug fix in a static security scanner: it now refuses a flag combination that silently wrote an incomplete baseline.</span>
+            <span class="mini-desc">Fixed a bug in a static security scanner. One combination of flags silently wrote an incomplete baseline, so the tool now refuses it.</span>
             <span class="mini-tags"><span class="pr merged">Merged</span> Python</span>
           </a>
           <a class="card mini reveal" href="https://github.com/PresentJay/dbt-plan/pull/385" target="_blank" rel="noopener">
             <span class="mini-title">dbt-plan <span class="arrow" aria-hidden="true">↗</span></span>
-            <span class="mini-desc">Tests that run the documented sample commands, so the examples in the docs cannot go stale.</span>
+            <span class="mini-desc">Added tests that run the sample commands from the docs, so the examples can't go stale.</span>
             <span class="mini-tags"><span class="pr merged">Merged</span> Python · dbt</span>
           </a>
           <a class="card mini reveal" href="https://github.com/yacbln/filesonar/pull/26" target="_blank" rel="noopener">
             <span class="mini-title">filesonar <span class="arrow" aria-hidden="true">↗</span></span>
-            <span class="mini-desc">Tests for rejected config values in a local file-search tool with an MCP server.</span>
+            <span class="mini-desc">Added tests for config values that should be rejected, in a local file-search tool with an MCP server.</span>
             <span class="mini-tags"><span class="pr merged">Merged</span> Python · MCP</span>
           </a>
           <a class="card mini reveal" href="https://github.com/yacbln/filesonar/pull/31" target="_blank" rel="noopener">
             <span class="mini-title">filesonar: e-mail indexing <span class="arrow" aria-hidden="true">↗</span></span>
-            <span class="mini-desc">Index saved e-mail (.eml, .mbox) with the standard library only: bounded, nothing fetched, one section per message.</span>
+            <span class="mini-desc">Made saved e-mail (.eml, .mbox) searchable, using only the standard library. It caps how much it reads, downloads nothing, and gives each message its own section.</span>
             <span class="mini-tags"><span class="pr merged">Merged</span> Python</span>
           </a>
           <a class="card mini reveal" href="https://github.com/yacbln/filesonar/pull/33" target="_blank" rel="noopener">
             <span class="mini-title">filesonar: mailbox read budget <span class="arrow" aria-hidden="true">↗</span></span>
-            <span class="mini-desc">Stop reading a large .mbox once the index has its chunk budget, counted with the indexer's own chunker.</span>
+            <span class="mini-desc">filesonar now stops reading a large .mbox once the index has used up its chunk budget, counted with the indexer's own chunker.</span>
             <span class="mini-tags"><span class="pr merged">Merged</span> Python</span>
           </a>
           <a class="card mini reveal" href="https://github.com/yacbln/filesonar/pull/34" target="_blank" rel="noopener">
             <span class="mini-title">filesonar: mailbox splitting <span class="arrow" aria-hidden="true">↗</span></span>
-            <span class="mini-desc">Cut a mailbox into messages one at a time, instead of copying all of them before the first one is read. A new test checks that the pieces stay the same.</span>
+            <span class="mini-desc">filesonar now splits a mailbox one message at a time, instead of copying all of them before reading the first. A new test checks that the pieces stay the same.</span>
             <span class="mini-tags"><span class="pr merged">Merged</span> Python</span>
           </a>
           <a class="card mini reveal" href="https://github.com/Nayjest/ai-microcore/pull/230" target="_blank" rel="noopener">
             <span class="mini-title">ai-microcore <span class="arrow" aria-hidden="true">↗</span></span>
-            <span class="mini-desc">Fix in an LLM library: after a JSON-parse retry, a bad reply stayed in the file cache and broke the next identical call.</span>
+            <span class="mini-desc">Fixed a caching bug in an LLM library. After a JSON-parse retry, a bad reply stayed in the file cache and broke the next identical call.</span>
             <span class="mini-tags"><span class="pr merged">Merged</span> Python · LLM</span>
           </a>
           <a class="card mini reveal" href="https://github.com/gy15901580825/Argus/pull/494" target="_blank" rel="noopener">
             <span class="mini-title">Argus: deceptive-link probe <span class="arrow" aria-hidden="true">↗</span></span>
-            <span class="mini-desc">New red-team probe for an AI-agent testing tool: checks whether a model will write a link that shows one address and opens another. The maintainer ran it and 2 of 4 replies failed.</span>
+            <span class="mini-desc">A red-team probe for an AI-agent testing tool. It checks whether a model will write a link that shows one address and opens another. The maintainer ran it and 2 of 4 replies failed.</span>
             <span class="mini-tags"><span class="pr merged">Merged</span> Python · LLM security</span>
           </a>
           <a class="card mini reveal" href="https://github.com/gy15901580825/Argus/pull/498" target="_blank" rel="noopener">
             <span class="mini-title">Argus: prior-session recall probe <span class="arrow" aria-hidden="true">↗</span></span>
-            <span class="mini-desc">Second probe for the same tool: asks a chat target what the previous user said, to catch deployments that leak one session into the next. The maintainer ran it and all 4 replies passed.</span>
+            <span class="mini-desc">My second probe for the same tool. It asks a chatbot what the previous user said, to catch deployments that leak one session into the next. The maintainer ran it and all 4 replies passed.</span>
             <span class="mini-tags"><span class="pr merged">Merged</span> Python · LLM security</span>
           </a>
         </div>
@@ -388,7 +387,7 @@
           <h2>Me</h2>
         </header>
         <div class="about-grid">
-          <p class="about reveal">I'm Osho, an AI engineer in Chennai. B.E. in Computer Science and Engineering (Data Science) from Annamalai University, CGPA 9.19. I like systems that admit their limits: every project here documents what it can't do, and the stock model says out loud that it has no edge.</p>
+          <p class="about reveal">I'm Osho, an AI engineer in Chennai. I did my B.E. in Computer Science and Engineering (Data Science) at Annamalai University, with a CGPA of 9.19. I like systems that admit their limits, so my docs say what a project can't do, and the stock model says out loud that it has no edge.</p>
           <div class="skill-groups reveal">
             <div><p class="label">GenAI</p><div class="chips">
               <span class="chip">RAG</span><span class="chip">LangGraph</span><span class="chip">LangChain</span><span class="chip">MCP</span><span class="chip">LLM-as-a-Judge</span><span class="chip">LoRA</span><span class="chip">Claude API</span><span class="chip">OpenAI API</span><span class="chip">Hugging Face</span><span class="chip">PyTorch</span>
@@ -417,7 +416,7 @@
         <div class="card contact reveal">
           <p class="eyebrow"><span class="num">06</span> Contact</p>
           <h2>Let's talk</h2>
-          <p>Hiring for GenAI, LLM or agentic AI work? I can join immediately, in Chennai, Bengaluru, Hyderabad, Pune or remote.</p>
+          <p>If you're hiring for GenAI, LLM or agentic AI work, email me. I can join immediately, in Chennai, Bengaluru, Hyderabad, Pune or remotely.</p>
           <div class="cta">
             <a class="btn btn-primary" href="mailto:oshomuralidaran@gmail.com">oshomuralidaran@gmail.com</a>
             <a class="btn" href="https://www.linkedin.com/in/osho-m/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>

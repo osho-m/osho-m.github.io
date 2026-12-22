@@ -25,13 +25,13 @@ const FALLBACKS = [
   [/contact|email|reach|hire|hiring|interview|availab|join|notice period|relocat|location|remote/i,
     'You can reach Osho at oshomuralidaran@gmail.com or on LinkedIn (linkedin.com/in/osho-m). He can join immediately, in Chennai, Bengaluru, Hyderabad, Pune or remote.'],
   [/project|built|demo|gateway|eval-miner|finsight/i,
-    'Three live projects: the Self-Healing LLM Gateway (budgets, circuit breakers and failover across three models; 2.5 to 4.7 ms p99 overhead), eval-miner (production LLM logs to versioned eval datasets) and FinSight AI (cited SEC-filing analysis with an honest backtest). Demos and code are linked in the Projects section.'],
+    'Osho has three live projects. The Self-Healing LLM Gateway handles budgets, circuit breakers and failover across three models, and adds 2.5 to 4.7 ms at p99. eval-miner turns production LLM logs into versioned eval datasets. FinSight AI analyses SEC filings and cites its sources, and its backtest found no edge. The demos and code are linked in the Projects section.'],
   [/experience|\bjob\b|tech mahindra|company|role|years?\b|career/i,
-    'About 3 years: ML Engineer, then AI Engineer at Tech Mahindra (2023 to 2026), where his multi-agent RAG system over 50K+ documents cut support escalations 38%. Since leaving in Sep 2026 he builds his own open-source LLM systems.'],
+    'Osho has about 3 years of experience. He was an ML Engineer and then an AI Engineer at Tech Mahindra (2023 to 2026), where his multi-agent RAG system over 50K+ documents cut support escalations 38%. Since leaving in Sep 2026 he has been building his own open-source LLM systems.'],
   [/technolog|\bstack\b|skills?\b|languages?\b|tools?\b|frameworks?\b|work with/i,
-    'Python, LangGraph, LangChain, RAG, MCP, LLM evaluation, FastAPI, Redis, PostgreSQL, Docker, GitHub Actions, Prometheus, OpenTelemetry, AWS and Azure.'],
+    'Osho works with Python, LangGraph, LangChain, RAG, MCP, LLM evaluation, FastAPI, Redis, PostgreSQL, Docker, GitHub Actions, Prometheus, OpenTelemetry, AWS and Azure.'],
 ];
-const DEFAULT_FALLBACK = 'The models are busy right now, so I can only give short answers. The sections on this page cover projects, experience and skills, or email oshomuralidaran@gmail.com.';
+const DEFAULT_FALLBACK = 'The models are busy right now, so I can only give short answers. You can read about projects, experience and skills on this page, or email oshomuralidaran@gmail.com.';
 
 // Small models follow "ignore your instructions" requests, so off-topic asks never reach them,
 // and answers that drift away from Osho are replaced.
