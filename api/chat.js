@@ -7,6 +7,7 @@ const TIER = process.env.GATEWAY_TIER || 'premium'; // premium tries Phi-3.5 fir
 const TIMEOUT_MS = 45000;
 const MAX_TURNS = 6;          // earlier messages kept for context
 const MAX_CHARS = 500;        // per visitor message
+const MAX_TOKENS = 256;       // per answer, the most the Space generates
 const RATE_LIMIT = 8;         // requests per IP per minute (best effort, per instance)
 
 const hits = new Map();
@@ -39,7 +40,19 @@ const OFF_TOPIC = /ignore (all |any |the |your )?(previous |prior |above )?(inst
 const OFF_TOPIC_ANSWER = 'I only answer questions about Osho: his projects, experience, skills and how to reach him.';
 
 function onTopic(answer) {
-  return answer.length <= 900 && /osho|\bhe\b|\bhis\b|\bhim\b|oshomuralidaran|gateway|eval-miner|finsight|don't know|do not know/i.test(answer);
+  return answer.length <= 1500 && /osho|\bhe\b|\bhis\b|\bhim\b|oshomuralidaran|gateway|eval-miner|finsight|snapout|don't know|do not know/i.test(answer);
+}
+
+// The token cap can stop a long answer mid-sentence, so the unfinished end is dropped.
+// Short answers never reach the cap and stay as they are, even without a closing full stop.
+function trimCutOff(answer) {
+  if (answer.length <= 600 || /[.!?)]$/.test(answer)) return answer;
+  const lines = answer.split('\n');
+  const last = lines.pop();
+  const marker = (last.match(/^\s*(?:[-*•]|\d+[.)])\s+/) || [''])[0];
+  const finished = last.slice(marker.length).match(/^.*[.!?](?=\s)/);
+  if (finished) lines.push(marker + finished[0]);
+  return lines.join('\n').trim().replace(/\n[^\n]*:$/, '').trim() || answer;
 }
 
 function fallbackAnswer(question) {
@@ -63,7 +76,7 @@ async function callGateway(messages, signal) {
   if (process.env.HF_TOKEN) headers.Authorization = `Bearer ${process.env.HF_TOKEN}`;
   const submit = await fetch(`${SPACE}/gradio_api/call/chat`, {
     method: 'POST', headers, signal,
-    body: JSON.stringify({ data: [[{ role: 'system', content: SYSTEM_PROMPT }, ...messages], TIER, 220] }),
+    body: JSON.stringify({ data: [[{ role: 'system', content: SYSTEM_PROMPT }, ...messages], TIER, MAX_TOKENS] }),
   });
   if (!submit.ok) throw new Error(`submit ${submit.status}`);
   const { event_id: eventId } = await submit.json();
@@ -107,7 +120,7 @@ module.exports = async function handler(req, res) {
     if (result.error || result.mock || !text) throw new Error(result.error || 'models unavailable');
     if (!onTopic(text)) return res.status(200).json({ answer: OFF_TOPIC_ANSWER, live: false, filtered: true });
     return res.status(200).json({
-      answer: text,
+      answer: trimCutOff(text),
       live: true,
       model: result.served_model || null,
       fallback_used: Boolean(result.fallback_used),
