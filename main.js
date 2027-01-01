@@ -178,3 +178,12 @@ document.querySelectorAll('[data-space]').forEach(async (badge) => {
   form.addEventListener('submit', (e) => { e.preventDefault(); const q = input.value; input.value = ''; ask(q); });
   if (quick) quick.addEventListener('click', (e) => { if (e.target.tagName === 'BUTTON') ask(e.target.textContent); });
 })();
+
+const copyrightYear = document.getElementById('copyright-year');
+if (copyrightYear) copyrightYear.textContent = new Date().getFullYear();
+const portfolioChat = document.getElementById('chat-open');
+if (portfolioChat) {
+  const updateChatSize = () => portfolioChat.classList.toggle('compact', window.scrollY > 100);
+  updateChatSize();
+  window.addEventListener('scroll', updateChatSize, { passive: true });
+}

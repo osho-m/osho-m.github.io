@@ -144,7 +144,7 @@
 
         <div class="projects">
           <article class="card project reveal">
-            <a class="shot" href="https://huggingface.co/spaces/oshom/self-healing-llm-gateway" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/gateway.webp" alt="" loading="lazy" width="1440" height="1390"></a>
+            <a class="shot" href="https://huggingface.co/spaces/oshom/self-healing-llm-gateway" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/gateway.webp" alt="" loading="lazy" width="1178" height="617"></a>
             <div class="project-body">
               <div class="project-head">
                 <h3>Self-Healing LLM Gateway</h3>
@@ -161,7 +161,7 @@
           </article>
 
           <article class="card project reveal">
-            <a class="shot" href="https://huggingface.co/spaces/oshom/eval-miner" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/eval-miner.webp" alt="" loading="lazy" width="1440" height="1575"></a>
+            <a class="shot" href="https://huggingface.co/spaces/oshom/eval-miner" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/eval-miner.webp" alt="" loading="lazy" width="940" height="520"></a>
             <div class="project-body">
               <div class="project-head">
                 <h3>eval-miner</h3>
@@ -178,7 +178,7 @@
           </article>
 
           <article class="card project reveal">
-            <a class="shot" href="https://huggingface.co/spaces/oshom/finsight-ai" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/finsight.webp" alt="" loading="lazy" width="1440" height="1000"></a>
+            <a class="shot" href="https://huggingface.co/spaces/oshom/finsight-ai" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/finsight.webp" alt="" loading="lazy" width="1498" height="785"></a>
             <div class="project-body">
               <div class="project-head">
                 <h3>FinSight AI</h3>
@@ -207,11 +207,7 @@
             <span class="mini-desc">A small RAG app. Save notes or web pages, then ask a question and check the passages the answer came from.</span>
             <span class="mini-tags">TypeScript · Node</span>
           </a>
-          <a class="card mini reveal" href="https://github.com/osho-m/pitwall-analytics" target="_blank" rel="noopener">
-            <span class="mini-title">Pitwall Analytics <span class="arrow" aria-hidden="true">↗</span></span>
-            <span class="mini-desc">Predicts F1 race winners and the championship, groups drivers by performance, and answers questions with a RAG assistant.</span>
-            <span class="mini-tags">scikit-learn · pandas</span>
-          </a>
+          
         </div>
       </div>
     </section>
@@ -225,7 +221,7 @@
         </header>
         <ol class="timeline">
           <li class="reveal">
-            <details class="card exp" open>
+            <details class="card exp">
               <summary>
                 <span class="logo mono">IG</span>
                 <span class="exp-main">
@@ -236,16 +232,13 @@
                 <span class="chev" aria-hidden="true"></span>
               </summary>
               <ul>
-                <li>Built and shipped the three live projects above. Each one has CI on every change and documented limits.</li>
-                <li>The self-healing LLM gateway keeps team budgets in Redis with Lua scripts, shares circuit breakers across replicas and handles failover across three open-source models. It adds 2.5–4.7 ms at p99. A separate load test reached 630 RPS with zero errors.</li>
-                <li>eval-miner turns production logs into a versioned eval dataset, with a human review queue and a regression gate.</li>
-                <li>FinSight AI runs point-in-time, multi-agent analysis over SEC filings. I backtested it over 14 years and corrected its confidence scores with isotonic calibration.</li>
-                <li>I've had 13 pull requests merged into six other people's open-source projects, and I published snapout, a Markdown skill that stops a coding agent from retrying the same failed fix.</li>
+                <li>Build and maintain open-source tools for LLM routing, evaluation and financial research.</li>
+                <li>Contributed 13 merged pull requests across six projects and published snapout for debugging repeated agent failures.</li>
               </ul>
             </details>
           </li>
           <li class="reveal">
-            <details class="card exp">
+            <details class="card exp" open>
               <summary>
                 <span class="logo mono">TM</span>
                 <span class="exp-main">
@@ -307,73 +300,12 @@
           <h2>Contributions</h2>
           <p class="sec-lead">Pull requests I've sent to other people's projects, with the maintainers' review and CI.</p>
         </header>
-        <div class="grid">
-          <a class="card mini reveal" href="https://github.com/loophalt/loophalt/pull/520" target="_blank" rel="noopener">
-            <span class="mini-title">loophalt <span class="arrow" aria-hidden="true">↗</span></span>
-            <span class="mini-desc">Fixed a bug in a static security scanner. One combination of flags silently wrote an incomplete baseline, so the tool now refuses it.</span>
-            <span class="mini-tags"><span class="pr merged">Merged</span> Python</span>
-          </a>
-          <a class="card mini reveal" href="https://github.com/PresentJay/dbt-plan/pull/385" target="_blank" rel="noopener">
-            <span class="mini-title">dbt-plan <span class="arrow" aria-hidden="true">↗</span></span>
-            <span class="mini-desc">Added tests that run the sample commands from the docs, so the examples can't go stale.</span>
-            <span class="mini-tags"><span class="pr merged">Merged</span> Python · dbt</span>
-          </a>
-          <a class="card mini reveal" href="https://github.com/yacbln/filesonar/pull/26" target="_blank" rel="noopener">
-            <span class="mini-title">filesonar <span class="arrow" aria-hidden="true">↗</span></span>
-            <span class="mini-desc">Added tests for config values that should be rejected, in a local file-search tool with an MCP server.</span>
-            <span class="mini-tags"><span class="pr merged">Merged</span> Python · MCP</span>
-          </a>
-          <a class="card mini reveal" href="https://github.com/yacbln/filesonar/pull/31" target="_blank" rel="noopener">
-            <span class="mini-title">filesonar: e-mail indexing <span class="arrow" aria-hidden="true">↗</span></span>
-            <span class="mini-desc">Made saved e-mail (.eml, .mbox) searchable, using only the standard library. It caps how much it reads, downloads nothing, and gives each message its own section.</span>
-            <span class="mini-tags"><span class="pr merged">Merged</span> Python</span>
-          </a>
-          <a class="card mini reveal" href="https://github.com/yacbln/filesonar/pull/33" target="_blank" rel="noopener">
-            <span class="mini-title">filesonar: mailbox read budget <span class="arrow" aria-hidden="true">↗</span></span>
-            <span class="mini-desc">filesonar now stops reading a large .mbox once the index has used up its chunk budget, counted with the indexer's own chunker.</span>
-            <span class="mini-tags"><span class="pr merged">Merged</span> Python</span>
-          </a>
-          <a class="card mini reveal" href="https://github.com/yacbln/filesonar/pull/34" target="_blank" rel="noopener">
-            <span class="mini-title">filesonar: mailbox splitting <span class="arrow" aria-hidden="true">↗</span></span>
-            <span class="mini-desc">filesonar now splits a mailbox one message at a time, instead of copying all of them before reading the first. A new test checks that the pieces stay the same.</span>
-            <span class="mini-tags"><span class="pr merged">Merged</span> Python</span>
-          </a>
-          <a class="card mini reveal" href="https://github.com/Nayjest/ai-microcore/pull/230" target="_blank" rel="noopener">
-            <span class="mini-title">ai-microcore <span class="arrow" aria-hidden="true">↗</span></span>
-            <span class="mini-desc">Fixed a caching bug in an LLM library. After a JSON-parse retry, a bad reply stayed in the file cache and broke the next identical call.</span>
-            <span class="mini-tags"><span class="pr merged">Merged</span> Python · LLM</span>
-          </a>
-          <a class="card mini reveal" href="https://github.com/gy15901580825/Argus/pull/494" target="_blank" rel="noopener">
-            <span class="mini-title">Argus: deceptive-link probe <span class="arrow" aria-hidden="true">↗</span></span>
-            <span class="mini-desc">A red-team probe for an AI-agent testing tool. It checks whether a model will write a link that shows one address and opens another. The maintainer ran it and 2 of 4 replies failed.</span>
-            <span class="mini-tags"><span class="pr merged">Merged</span> Python · LLM security</span>
-          </a>
-          <a class="card mini reveal" href="https://github.com/gy15901580825/Argus/pull/498" target="_blank" rel="noopener">
-            <span class="mini-title">Argus: prior-session recall probe <span class="arrow" aria-hidden="true">↗</span></span>
-            <span class="mini-desc">My second probe for the same tool. It asks a chatbot what the previous user said, to catch deployments that leak one session into the next. The maintainer ran it and all 4 replies passed.</span>
-            <span class="mini-tags"><span class="pr merged">Merged</span> Python · LLM security</span>
-          </a>
-          <a class="card mini reveal" href="https://github.com/career-ops-hq/career-ops/pull/10094" target="_blank" rel="noopener">
-            <span class="mini-title">career-ops <span class="arrow" aria-hidden="true">↗</span></span>
-            <span class="mini-desc">Fixed how an open-source job-search tool reads Lever job posts. It kept only the main location and dropped the remote or hybrid label. Now it lists the other locations and the work model too.</span>
-            <span class="mini-tags"><span class="pr merged">Merged</span> JavaScript</span>
-          </a>
-          <a class="card mini reveal" href="https://github.com/career-ops-hq/career-ops/pull/10095" target="_blank" rel="noopener">
-            <span class="mini-title">career-ops: job locations <span class="arrow" aria-hidden="true">↗</span></span>
-            <span class="mini-desc">A job post that listed several places in its page data came through with only one. career-ops now keeps all of them.</span>
-            <span class="mini-tags"><span class="pr merged">Merged</span> JavaScript</span>
-          </a>
-          <a class="card mini reveal" href="https://github.com/career-ops-hq/career-ops/pull/10125" target="_blank" rel="noopener">
-            <span class="mini-title">career-ops: interview rows <span class="arrow" aria-hidden="true">↗</span></span>
-            <span class="mini-desc">An interview row with an escaped pipe in one cell was dropped from the process report. Now it's kept.</span>
-            <span class="mini-tags"><span class="pr merged">Merged</span> JavaScript</span>
-          </a>
-          <a class="card mini reveal" href="https://github.com/career-ops-hq/career-ops/pull/10306" target="_blank" rel="noopener">
-            <span class="mini-title">career-ops: word minimum <span class="arrow" aria-hidden="true">↗</span></span>
-            <span class="mini-desc">Header lines from job boards counted as part of a job description, so a short stub could pass the minimum length. They no longer count.</span>
-            <span class="mini-tags"><span class="pr merged">Merged</span> JavaScript</span>
-          </a>
-        </div>
+        <div class="grid contributions-grid"><article class="card mini reveal"><h3 class="mini-title">Argus</h3><p class="mini-desc">Added two regression probes for agent sessions and link handling.</p><div class="pr-links"><a href="https://github.com/gy15901580825/Argus/pull/494" aria-label="Argus pull request 494">#494</a> · <a href="https://github.com/gy15901580825/Argus/pull/498" aria-label="Argus pull request 498">#498</a></div></article>
+<article class="card mini reveal"><h3 class="mini-title">filesonar</h3><p class="mini-desc">Improved mailbox indexing, bounded reads and configuration coverage.</p><div class="pr-links"><a href="https://github.com/yacbln/filesonar/pull/26" aria-label="filesonar pull request 26">#26</a> · <a href="https://github.com/yacbln/filesonar/pull/31" aria-label="filesonar pull request 31">#31</a> · <a href="https://github.com/yacbln/filesonar/pull/33" aria-label="filesonar pull request 33">#33</a> · <a href="https://github.com/yacbln/filesonar/pull/34" aria-label="filesonar pull request 34">#34</a></div></article>
+<article class="card mini reveal"><h3 class="mini-title">career-ops</h3><p class="mini-desc">Preserved job locations and corrected description-length checks.</p><div class="pr-links"><a href="https://github.com/career-ops-hq/career-ops/pull/10094" aria-label="career-ops pull request 10094">#10094</a> · <a href="https://github.com/career-ops-hq/career-ops/pull/10095" aria-label="career-ops pull request 10095">#10095</a> · <a href="https://github.com/career-ops-hq/career-ops/pull/10125" aria-label="career-ops pull request 10125">#10125</a> · <a href="https://github.com/career-ops-hq/career-ops/pull/10306" aria-label="career-ops pull request 10306">#10306</a></div></article>
+<article class="card mini reveal"><h3 class="mini-title">ai-microcore</h3><p class="mini-desc">Fixed caching of invalid responses during JSON retries.</p><div class="pr-links"><a href="https://github.com/Nayjest/ai-microcore/pull/230" aria-label="ai-microcore pull request 230">#230</a></div></article>
+<article class="card mini reveal"><h3 class="mini-title">dbt-plan</h3><p class="mini-desc">Contributed a fix to the dbt planning tool.</p><div class="pr-links"><a href="https://github.com/PresentJay/dbt-plan/pull/385" aria-label="dbt-plan pull request 385">#385</a></div></article>
+<article class="card mini reveal"><h3 class="mini-title">loophalt</h3><p class="mini-desc">Prevented incomplete baselines from being written silently.</p><div class="pr-links"><a href="https://github.com/loophalt/loophalt/pull/520" aria-label="loophalt pull request 520">#520</a></div></article></div>
       </div>
     </section>
 
@@ -405,7 +337,7 @@
       <div class="wrap">
         <header class="sec-head reveal">
           <p class="eyebrow"><span class="num">05</span> About</p>
-          <h2>Me</h2>
+          <h2>About me</h2>
         </header>
         <div class="about-grid">
           <p class="about reveal">I'm Osho, an AI engineer in Chennai. I did my B.E. in Computer Science and Engineering (Data Science) at Annamalai University, with a CGPA of 9.19. I like systems that admit their limits, so my docs say what a project can't do, and the stock model says out loud that it has no edge.</p>
@@ -450,12 +382,12 @@
   </main>
 
   <footer class="wrap footer">
-    <span>© 2026 Osho Muralidaran</span>
+    <span>© <span id="copyright-year">2026</span> Osho Muralidaran</span>
     <a href="https://github.com/osho-m" target="_blank" rel="noopener">github.com/osho-m</a>
   </footer>
 
   <!-- Portfolio assistant -->
-  <button class="chat-fab at-hero" id="chat-open" type="button" aria-haspopup="dialog" aria-controls="chat-panel" aria-expanded="false">
+  <button class="chat-fab at-hero" id="chat-open" aria-label="Ask about me" type="button" aria-haspopup="dialog" aria-controls="chat-panel" aria-expanded="false">
     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
     <span class="chat-fab-label">Ask about me</span>
   </button>

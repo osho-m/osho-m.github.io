@@ -537,3 +537,12 @@ h3 { margin: 0; font-size: 21px; line-height: 1.3; font-weight: 600; }
 .blog-tags span { background: var(--chip); border-radius: 999px; padding: 3px 12px; font-size: 13px; color: var(--muted); font-family: var(--mono); }
 .blog-all { margin-top: 20px; }
 @media (max-width: 640px) { .blog-cards { grid-template-columns: 1fr; } .blog-body { padding: 20px; } }
+.mini-tags { color: var(--muted); }
+.contributions-grid h3, .contributions-grid p { margin: 0; }
+.pr-links { display: flex; flex-wrap: wrap; gap: .35rem; color: var(--accent-ink); }
+.project .shot { align-self: center; min-height: 0; height: auto; aspect-ratio: auto; }
+.project .shot img { display: block; width: 100%; height: auto; object-fit: contain; }
+.project:hover .shot img { transform: none; }
+.project-links { margin-top: 0; }
+.chat-fab.compact { width: 52px; padding: 0; justify-content: center; }
+.chat-fab.compact .chat-fab-label { display: none; }
