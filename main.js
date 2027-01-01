@@ -124,7 +124,7 @@ document.querySelectorAll('[data-space]').forEach(async (badge) => {
 
   // On phones the button would cover the hero actions, so it waits until they are scrolled away.
   // (index.html starts it with .at-hero so it does not flash on load; wide screens ignore the class.)
-  const heroCta = document.querySelector('.hero .cta');
+  const heroCta = document.querySelector('.hero .hero-copy');
   if (heroCta && 'IntersectionObserver' in window) {
     new IntersectionObserver(([e]) => open.classList.toggle('at-hero', e.isIntersecting)).observe(heroCta);
   } else {

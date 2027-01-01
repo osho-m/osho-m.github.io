@@ -191,6 +191,8 @@ h1 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.1; margin: 0 0 22px; fo
   background: var(--card); transform: rotate(2deg);
 }
 .hero-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.hero-facts { color: var(--fg); font-size: 15.5px; line-height: 1.6; max-width: 62ch; margin: -4px 0 18px; }
+.btn-quiet { border-color: transparent; color: var(--accent-ink); padding: 0 10px; }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 30px; }
 .socials { display: flex; gap: 6px; margin-top: 22px; color: var(--muted); }
 .socials a {
@@ -200,6 +202,7 @@ h1 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.1; margin: 0 0 22px; fo
 .socials a:hover { background: var(--chip); color: var(--fg); }
 .socials img { width: 20px; height: 20px; opacity: .9; }
 .socials a:hover img { opacity: 1; }
+[data-theme="light"] .socials img { filter: brightness(.6); }
 
 .metrics {
   list-style: none; padding: 0; margin: 64px 0 0;
@@ -221,6 +224,7 @@ h1 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.1; margin: 0 0 22px; fo
 }
 .eyebrow .num { color: var(--accent-ink); margin-right: 8px; }
 h2 { font-size: clamp(28px, 3.4vw, 36px); line-height: 1.15; margin: 0; font-weight: 700; }
+.sec-head h1 { font-size: clamp(28px, 3.4vw, 36px); margin: 0; }
 .sec-lead { color: var(--muted); margin: 12px 0 0; max-width: 60ch; }
 h3 { margin: 0; font-size: 21px; line-height: 1.3; font-weight: 600; }
 .sub { font-size: 17px; margin: 56px 0 16px; color: var(--muted); font-weight: 500; }
@@ -342,7 +346,7 @@ h3 { margin: 0; font-size: 21px; line-height: 1.3; font-weight: 600; }
   border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; font-family: var(--mono);
 }
 .footer:has(+ .chat-fab) { padding-bottom: 96px; } /* keeps the links clear of the chat button */
-.footer a { text-decoration: none; }
+.footer a { text-decoration: none; display: inline-block; padding: 4px 0; }
 .footer a:hover { color: var(--fg); }
 
 /* ---------- Scroll reveal (only when JS runs; respects reduced motion) ---------- */
@@ -384,7 +388,9 @@ h3 { margin: 0; font-size: 21px; line-height: 1.3; font-weight: 600; }
   .footer { padding-top: 24px; padding-bottom: 40px; }
   .hero { padding-top: 48px; }
   .hero-grid { grid-template-columns: 1fr; gap: 0; }
-  .hero-avatar { order: -1; width: 88px; height: 88px; border-radius: 18px; font-size: 24px; transform: none; margin-bottom: 20px; }
+  .hero { padding-top: 28px; }
+  .hero-name { margin: 14px 0 10px; }
+  .hero-avatar { order: -1; width: 64px; height: 64px; border-radius: 18px; font-size: 24px; transform: none; margin-bottom: 20px; }
   .lead { font-size: 16.5px; line-height: 1.9; }
   .metrics { margin-top: 44px; }
   .metrics li { padding: 16px; }
@@ -473,7 +479,7 @@ h3 { margin: 0; font-size: 21px; line-height: 1.3; font-weight: 600; }
 .post-desc { color: var(--muted); font-size: 15.5px; line-height: 1.6; }
 
 .post { max-width: 760px; padding-top: 56px; }
-.back { display: inline-block; font-family: var(--mono); font-size: 14px; color: var(--muted); text-decoration: none; margin-bottom: 28px; }
+.back { display: inline-block; padding: 4px 0; font-family: var(--mono); font-size: 14px; color: var(--muted); text-decoration: none; margin-bottom: 28px; }
 .back:hover { color: var(--accent-ink); }
 .post-head h1 { font-size: clamp(30px, 4.2vw, 44px); margin: 6px 0 18px; }
 .post-lead { color: var(--muted); font-size: 19px; line-height: 1.7; margin: 0; }
@@ -484,7 +490,7 @@ h3 { margin: 0; font-size: 21px; line-height: 1.3; font-weight: 600; }
 .prose ul, .prose ol { margin: 0 0 18px; padding-left: 22px; }
 .prose li { margin-bottom: 6px; }
 .prose li::marker { color: var(--accent-ink); }
-.prose a { color: var(--accent-ink); }
+.prose a:not(.btn) { color: var(--accent-ink); }
 .prose code { font-family: var(--mono); font-size: .86em; background: var(--chip); padding: 2px 6px; border-radius: 6px; }
 .post-stats { list-style: none; padding: 0 !important; margin: 8px 0 24px !important; display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); overflow: hidden; }
 .post-stats li { padding: 16px 18px; border-left: 1px solid var(--line); display: grid; gap: 2px; margin: 0; }
